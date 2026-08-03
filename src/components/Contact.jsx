@@ -79,41 +79,50 @@ function ContactForm() {
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 20, marginBottom: 20 }}>
         {["name", "email"].map(k => (
           <div key={k}>
-            <label style={labelStyle}>{k === "name" ? "Your Name" : "Email Address"} <span style={{ color: "#ef4444" }}>*</span></label>
+            <label htmlFor={k} style={labelStyle}>{k === "name" ? "Your Name" : "Email Address"} <span style={{ color: "#ef4444" }}>*</span></label>
             <input
+              id={k}
               type={k === "email" ? "email" : "text"} placeholder={k === "name" ? "e.g. John Doe" : "e.g. john@email.com"} value={form[k]}
               onChange={e => handleChange(k, e.target.value)}
               onFocus={e  => (e.target.style.borderColor = "#6366f1")}
               onBlur={e   => (e.target.style.borderColor = errors[k] ? "#ef4444" : themeObj.border)}
               style={inputStyle(k)}
+              aria-invalid={errors[k] ? "true" : "false"}
+              aria-describedby={errors[k] ? `${k}-error` : undefined}
             />
-            {errors[k] && <p style={{ color: "#ef4444", fontSize: 12, margin: "5px 0 0" }}>⚠ {errors[k]}</p>}
+            {errors[k] && <p id={`${k}-error`} style={{ color: "#ef4444", fontSize: 12, margin: "5px 0 0" }} role="alert">⚠ {errors[k]}</p>}
           </div>
         ))}
       </div>
       <div style={{ marginBottom: 20 }}>
-        <label style={labelStyle}>Subject <span style={{ color: "#ef4444" }}>*</span></label>
+        <label htmlFor="subject" style={labelStyle}>Subject <span style={{ color: "#ef4444" }}>*</span></label>
         <input
+          id="subject"
           type="text" placeholder="e.g. Hiring Inquiry / Job Opportunity"
           value={form.subject} onChange={e => handleChange("subject", e.target.value)}
           onFocus={e => (e.target.style.borderColor = "#6366f1")}
           onBlur={e  => (e.target.style.borderColor = errors.subject ? "#ef4444" : themeObj.border)}
           style={inputStyle("subject")}
+          aria-invalid={errors.subject ? "true" : "false"}
+          aria-describedby={errors.subject ? "subject-error" : undefined}
         />
-        {errors.subject && <p style={{ color: "#ef4444", fontSize: 12, margin: "5px 0 0" }}>⚠ {errors.subject}</p>}
+        {errors.subject && <p id="subject-error" style={{ color: "#ef4444", fontSize: 12, margin: "5px 0 0" }} role="alert">⚠ {errors.subject}</p>}
       </div>
       <div style={{ marginBottom: 28 }}>
-        <label style={labelStyle}>Message <span style={{ color: "#ef4444" }}>*</span></label>
+        <label htmlFor="message" style={labelStyle}>Message <span style={{ color: "#ef4444" }}>*</span></label>
         <textarea
+          id="message"
           rows={5} placeholder="Write your message here... (min. 20 characters)"
           value={form.message} onChange={e => handleChange("message", e.target.value)}
           onFocus={e => (e.target.style.borderColor = "#6366f1")}
           onBlur={e  => (e.target.style.borderColor = errors.message ? "#ef4444" : themeObj.border)}
           style={{ ...inputStyle("message"), resize: "vertical", minHeight: 120 }}
+          aria-invalid={errors.message ? "true" : "false"}
+          aria-describedby={errors.message ? "message-error" : undefined}
         />
         <div style={{ display: "flex", justifyContent: "space-between", marginTop: 5 }}>
           {errors.message
-            ? <p style={{ color: "#ef4444", fontSize: 12, margin: 0 }}>⚠ {errors.message}</p>
+            ? <p id="message-error" style={{ color: "#ef4444", fontSize: 12, margin: 0 }} role="alert">⚠ {errors.message}</p>
             : <span />}
           <span style={{ fontSize: 12, color: form.message.length > 0 ? "#6366f1" : themeObj.textDim }}>{form.message.length} chars</span>
         </div>
@@ -121,6 +130,7 @@ function ContactForm() {
       <button
         onClick={handleSubmit}
         disabled={status === "sending"}
+        aria-label="Send message"
         style={{
           width: "100%", padding: "14px", borderRadius: 10, border: "none",
           cursor: status === "sending" ? "not-allowed" : "pointer",
@@ -144,11 +154,11 @@ export default function Contact() {
       <SectionTitle>Contact</SectionTitle>
       <div style={{ display: "flex", justifyContent: "center", gap: 16, flexWrap: "wrap", marginBottom: 32 }}>
         {[
-          { label: "📧 Email",    href: "mailto:rajoriyapratik@gmail.com",                         text: "rajoriyapratik@gmail.com" },
-          { label: "💼 LinkedIn", href: "https://www.linkedin.com/in/pratik-rajoriya-3969a9230/", text: "pratik-rajoriya" },
-          { label: "🐙 GitHub",   href: "https://github.com/Pratik6265/",                          text: "Pratik6265" },
+          { label: "📧 Email",    href: "mailto:rajoriyapratik@gmail.com",                         text: "rajoriyapratik@gmail.com", aria: "Send email to rajoriyapratik@gmail.com" },
+          { label: "💼 LinkedIn", href: "https://www.linkedin.com/in/pratik-rajoriya-3969a9230/", text: "pratik-rajoriya", aria: "View LinkedIn profile" },
+          { label: "🐙 GitHub",   href: "https://github.com/Pratik6265/",                          text: "Pratik6265", aria: "View GitHub profile" },
         ].map(c => (
-          <a key={c.label} href={c.href} target="_blank" rel="noreferrer" style={{
+          <a key={c.label} href={c.href} target="_blank" rel="noreferrer" aria-label={c.aria} style={{
             display: "flex", flexDirection: "column", alignItems: "center", gap: 6,
             padding: "16px 28px", borderRadius: 12, background: themeObj.bgSection,
             border: "1px solid #1e1e3a", textDecoration: "none", minWidth: 160,

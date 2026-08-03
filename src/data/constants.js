@@ -84,7 +84,6 @@ export const PROJECTS = [
 export const EXPERIENCE = {
   role:     "Ruby on Rails Developer",
   company:  "Yuvasoft Solution Pvt. Ltd.",
-  location: "Indore",
   duration: "November 2024 – Present",
   points: [
     "Developed and maintained production Rails applications with a focus on performance and reliability.",

@@ -17,6 +17,7 @@ function MainApp() {
   return (
     <>
       <Navbar />
+      
       <Hero />
       <About />
       <Skills />

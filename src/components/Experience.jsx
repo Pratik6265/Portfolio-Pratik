@@ -15,7 +15,7 @@ export default function Experience() {
           <h3 style={{ margin: 0, fontSize: 20, fontWeight: 700, color: themeObj.text }}>{EXPERIENCE.role}</h3>
           <span style={{ fontSize: 13, color: "#6366f1", fontWeight: 600 }}>{EXPERIENCE.duration}</span>
         </div>
-        <p style={{ margin: "0 0 20px", color: "#a855f7", fontWeight: 600 }}>{EXPERIENCE.company} — {EXPERIENCE.location}</p>
+        <p style={{ margin: "0 0 20px", color: "#a855f7", fontWeight: 600 }}>{EXPERIENCE.company}</p>
         <ul style={{ margin: 0, paddingLeft: 20, display: "flex", flexDirection: "column", gap: 8 }}>
           {EXPERIENCE.points.map((pt, i) => (
             <li key={i} style={{ fontSize: 15, lineHeight: 1.7, color: themeObj.textMuted }}>{pt}</li>
