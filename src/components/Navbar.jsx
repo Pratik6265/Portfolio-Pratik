@@ -8,27 +8,14 @@ export default function Navbar() {
 
   const [active, setActive] = useState("home");
   const [mobileMenu, setMobileMenu] = useState(false);
-  const [isMobile, setIsMobile] = useState(window.innerWidth < 768);
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const handleResize = () => {
-      const mobile = window.innerWidth < 768;
-      setIsMobile(mobile);
-
-      if (!mobile) {
-        setMobileMenu(false);
-      }
-    };
-
     const handleScroll = () => {
       setScrolled(window.scrollY > 10);
-
       const scrollPos = window.scrollY + 120;
-
       NAV_LINKS.forEach((item) => {
         const section = document.getElementById(item.toLowerCase());
-
         if (
           section &&
           scrollPos >= section.offsetTop &&
@@ -40,76 +27,90 @@ export default function Navbar() {
     };
 
     handleScroll();
-
-    window.addEventListener("resize", handleResize);
     window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
-    return () => {
-      window.removeEventListener("resize", handleResize);
-      window.removeEventListener("scroll", handleScroll);
+  // Close menu on resize to desktop
+  useEffect(() => {
+    const handleResize = () => {
+      if (window.innerWidth >= 768) setMobileMenu(false);
     };
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
   }, []);
 
   const scrollToSection = (id) => {
     document
       .getElementById(id.toLowerCase())
       ?.scrollIntoView({ behavior: "smooth" });
-
     setMobileMenu(false);
   };
 
   return (
-    <nav
-      style={{
-        position: "fixed",
-        top: 0,
-        left: 0,
-        right: 0,
-        width: "100%",
-        zIndex: 999,
-        background: themeObj.navBg,
-        backdropFilter: "blur(12px)",
-        borderBottom: "1px solid rgba(255,255,255,.08)",
-        transition: "0.3s",
-        boxShadow: scrolled ? "0 10px 30px rgba(0,0,0,.12)" : "none",
-      }}
-    >
-      {/* Top Bar */}
-      <div
+    <>
+      <style>{`
+        .navbar-desktop-links { display: flex; }
+        .navbar-hamburger { display: none; }
+
+        @media (max-width: 767px) {
+          .navbar-desktop-links { display: none !important; }
+          .navbar-hamburger { display: flex !important; }
+        }
+      `}</style>
+
+      <nav
         style={{
-          maxWidth: 1150,
-          margin: "0 auto",
-          height: 65,
-          padding: "0 20px",
-          display: "flex",
-          alignItems: "center",
+          position: "fixed",
+          top: 0,
+          left: 0,
+          right: 0,
+          width: "100%",
+          zIndex: 999,
+          background: themeObj.navBg,
+          backdropFilter: "blur(12px)",
+          WebkitBackdropFilter: "blur(12px)",
+          borderBottom: "1px solid rgba(255,255,255,.08)",
+          transition: "box-shadow 0.3s",
+          boxShadow: scrolled ? "0 10px 30px rgba(0,0,0,.12)" : "none",
         }}
       >
-        {/* Logo */}
+        {/* Top Bar */}
         <div
           style={{
-            fontSize: 24,
-            fontWeight: 700,
-            color: "#7c5cff",
-            letterSpacing: 1,
-            userSelect: "none",
-            cursor: "pointer",
+            maxWidth: 1150,
+            margin: "0 auto",
+            height: 65,
+            padding: "0 20px",
+            display: "flex",
+            alignItems: "center",
           }}
         >
-          Portfolio
-        </div>
-
-        {/* Desktop Links */}
-        {!isMobile && (
+          {/* Logo */}
           <div
+            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+            style={{
+              fontSize: 24,
+              fontWeight: 700,
+              color: "#7c5cff",
+              letterSpacing: 1,
+              userSelect: "none",
+              cursor: "pointer",
+            }}
+          >
+            {/* add the logo here  */}
+            <img src="" alt="" />
+          </div>
+
+          {/* Desktop Links */}
+          <div
+            className="navbar-desktop-links"
             style={{
               marginLeft: "auto",
-              display: "flex",
               gap: 28,
               alignItems: "center",
             }}
           >
-            i
             {NAV_LINKS.map((item) => (
               <button
                 key={item}
@@ -136,45 +137,45 @@ export default function Navbar() {
               </button>
             ))}
           </div>
-        )}
 
-        {/* Right */}
-        <div
-          style={{
-            marginLeft: isMobile ? "auto" : 20,
-            display: "flex",
-            alignItems: "center",
-            gap: 12,
-          }}
-        >
-          {/* Theme */}
-          <button
-            onClick={() => setTheme((t) => (t === "dark" ? "light" : "dark"))}
+          {/* Right Controls */}
+          <div
             style={{
-              width: 40,
-              height: 40,
-              borderRadius: "50%",
-              border: "none",
-              background: "#7c5cff",
-              color: "#fff",
-              cursor: "pointer",
-              fontSize: 18,
+              marginLeft: "auto",
+              display: "flex",
+              alignItems: "center",
+              gap: 12,
             }}
           >
-            {theme === "dark" ? "☀️" : "🌙"}
-          </button>
-
-          {/* Hamburger */}
-          {isMobile && (
+            {/* Theme Toggle */}
             <button
-              onClick={() => setMobileMenu(!mobileMenu)}
+              onClick={() => setTheme((t) => (t === "dark" ? "light" : "dark"))}
+              style={{
+                width: 40,
+                height: 40,
+                borderRadius: "50%",
+                border: "none",
+                background: "#7c5cff",
+                color: "#fff",
+                cursor: "pointer",
+                fontSize: 18,
+                flexShrink: 0,
+              }}
+            >
+              {theme === "dark" ? "☀️" : "🌙"}
+            </button>
+
+            {/* Hamburger Button — CSS controls visibility */}
+            <button
+              className="navbar-hamburger"
+              onClick={() => setMobileMenu((prev) => !prev)}
+              aria-label="Toggle menu"
               style={{
                 width: 44,
                 height: 44,
                 border: "none",
                 background: "transparent",
                 cursor: "pointer",
-                display: "flex",
                 flexDirection: "column",
                 justifyContent: "center",
                 alignItems: "center",
@@ -182,54 +183,56 @@ export default function Navbar() {
                 padding: 0,
               }}
             >
+              {/* Line 1 */}
               <span
                 style={{
+                  display: "block",
                   width: 24,
-                  height: 2,
+                  height: 2.5,
                   background: themeObj.text,
                   borderRadius: 5,
-                  transition: ".3s",
+                  transition: "transform .3s, opacity .3s",
                   transform: mobileMenu
-                    ? "translateY(7px) rotate(45deg)"
+                    ? "translateY(7.5px) rotate(45deg)"
                     : "none",
                 }}
               />
-
+              {/* Line 2 */}
               <span
                 style={{
+                  display: "block",
                   width: 24,
-                  height: 2,
+                  height: 2.5,
                   background: themeObj.text,
                   borderRadius: 5,
-                  transition: ".3s",
+                  transition: "transform .3s, opacity .3s",
                   opacity: mobileMenu ? 0 : 1,
                 }}
               />
-
+              {/* Line 3 */}
               <span
                 style={{
+                  display: "block",
                   width: 24,
-                  height: 2,
+                  height: 2.5,
                   background: themeObj.text,
                   borderRadius: 5,
-                  transition: ".3s",
+                  transition: "transform .3s, opacity .3s",
                   transform: mobileMenu
-                    ? "translateY(-7px) rotate(-45deg)"
+                    ? "translateY(-7.5px) rotate(-45deg)"
                     : "none",
                 }}
               />
             </button>
-          )}
+          </div>
         </div>
-      </div>
 
-      {/* Mobile Menu */}
-      {isMobile && (
+        {/* Mobile Dropdown Menu */}
         <div
           style={{
-            maxHeight: mobileMenu ? 400 : 0,
+            maxHeight: mobileMenu ? 500 : 0,
             overflow: "hidden",
-            transition: "all .35s ease",
+            transition: "max-height .35s ease",
             background: themeObj.navBg,
             borderTop: mobileMenu ? "1px solid rgba(255,255,255,.08)" : "none",
           }}
@@ -238,7 +241,7 @@ export default function Navbar() {
             style={{
               display: "flex",
               flexDirection: "column",
-              padding: "10px 20px 15px",
+              padding: "8px 20px 16px",
             }}
           >
             {NAV_LINKS.map((item) => (
@@ -250,14 +253,14 @@ export default function Navbar() {
                   background: "transparent",
                   border: "none",
                   textAlign: "left",
-                  padding: "16px 0",
+                  padding: "14px 0",
                   cursor: "pointer",
                   fontSize: 16,
                   fontWeight: active === item.toLowerCase() ? 600 : 500,
                   color:
                     active === item.toLowerCase() ? "#8b5cf6" : themeObj.text,
                   borderBottom: "1px solid rgba(255,255,255,.05)",
-                  transition: ".25s",
+                  transition: ".2s",
                 }}
               >
                 {item}
@@ -265,7 +268,7 @@ export default function Navbar() {
             ))}
           </div>
         </div>
-      )}
-    </nav>
+      </nav>
+    </>
   );
 }

@@ -34,9 +34,11 @@ export const THEMES = {
 export const NAV_LINKS = ["About", "Skills", "Projects", "Experience", "Education", "Contact"];
 
 export const SKILLS = {
-  Backend:  ["Ruby on Rails", "REST APIs", "Sidekiq", "Redis", "Stripe", "RBAC", "ActiveAdmin"],
+  Backend:  ["Ruby on Rails", "Python", "Node js", "Express js", "REST APIs"],
   Frontend: ["React", "JavaScript (ES6+)", "Tailwind CSS", "jQuery", "AJAX", "HTML & CSS"],
-  Database: ["PostgreSQL", "MySQL"],
+  Database: ["PostgreSQL", "MySQL","AWS RDS", "Redis"],
+  "Gen AI": ["Langchain", "LangGraph", "OpenAI", "LLM Fundamentals", ],
+  "AI Tools / Chatbots": ["Cursor", "Antigravity","GitHub Copilot","Claude", "Gemini","Chatgpt"],
   "Tools & Platforms": ["Git", "GitHub", "Postman", "Linux (Ubuntu)", "Jira", "AWS (EC2, S3, CloudFront)", "Docker", "VS Code"],
 };
 

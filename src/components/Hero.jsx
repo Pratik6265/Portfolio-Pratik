@@ -269,7 +269,7 @@ export default function Hero() {
           justifyContent: "center",
         }}
       >
-        {["📍 Indore, MP", "✉️ rajoriyapratik@gmail.com"].map((item) => (
+        {["✉️ rajoriyapratik@gmail.com"].map((item) => (
           <span
             key={item}
             style={{

@@ -20,15 +20,29 @@ export function Section({ id, children }) {
   const ref = useRef();
   const vis = useVisible(ref);
   return (
-    <section id={id} ref={ref} style={{ padding: "80px 24px", maxWidth: 960, margin: "0 auto" }}>
-      <motion.div
-        initial={{ opacity: 0, y: 40 }}
-        animate={vis ? { opacity: 1, y: 0 } : { opacity: 0, y: 40 }}
-        transition={{ duration: 0.7, ease: "easeOut" }}
-      >
-        {children}
-      </motion.div>
-    </section>
+    <>
+      <style>{`
+        .portfolio-section {
+          padding: 80px 24px;
+          max-width: 960px;
+          margin: 0 auto;
+          width: 100%;
+          box-sizing: border-box;
+        }
+        @media (max-width: 600px) {
+          .portfolio-section { padding: 60px 16px; }
+        }
+      `}</style>
+      <section id={id} ref={ref} className="portfolio-section">
+        <motion.div
+          initial={{ opacity: 0, y: 40 }}
+          animate={vis ? { opacity: 1, y: 0 } : { opacity: 0, y: 40 }}
+          transition={{ duration: 0.7, ease: "easeOut" }}
+        >
+          {children}
+        </motion.div>
+      </section>
+    </>
   );
 }
 
